@@ -181,8 +181,7 @@ async function doPlay() {
   try {
     if (!state.synth || !state.seq) await buildSynth();
     await state.ctx.resume();
-    if (state.seq.paused) state.seq.play();
-    else state.seq.play();
+    state.seq.play();
   } catch (e) {
     setStatus(window.t("err") + ": " + e.message, true);
   }
@@ -283,7 +282,11 @@ async function convert() {
     const chunk = Q * 344; // ~1 秒
     const L = new Float32Array(chunk), R = new Float32Array(chunk);
 
-    const mp3enc = (fmt === "mp3" && window.lamejs) ? new window.lamejs.Mp3Encoder(2, sr, kbps) : null;
+    const mp3enc = fmt === "mp3" && window.lamejs ? new window.lamejs.Mp3Encoder(2, sr, kbps) : null;
+    const useMp3 = !!mp3enc;
+    if (fmt === "mp3" && !window.lamejs) {
+      setStatus("MP3 encoder (lamejs) not loaded — falling back to WAV / 改用 WAV", true);
+    }
     const parts = [];
     let dataLen = 0;
     let pos = 0;
@@ -312,7 +315,7 @@ async function convert() {
     }
 
     let blob;
-    if (mp3enc) {
+    if (useMp3) {
       const tail = mp3enc.flush();
       if (tail.length) parts.push(tail);
       blob = new Blob(parts, { type: "audio/mpeg" });
@@ -324,7 +327,7 @@ async function convert() {
     const base = (state.midiName || "output").replace(/\.[^.]+$/, "");
     const dl = $("download-link");
     dl.href = url;
-    dl.download = base + (fmt === "mp3" ? ".mp3" : ".wav");
+    dl.download = base + (useMp3 ? ".mp3" : ".wav");
     dl.textContent = window.t("download") + " " + dl.download;
     dl.style.display = "";
     setStatus(window.t("conv_done") + ` (${(performance.now() - t0) / 1000 | 0}s)`);
