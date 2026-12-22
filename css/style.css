@@ -1,0 +1,159 @@
+:root {
+  --bg: #0f1218;
+  --card: #171c26;
+  --card2: #1e2430;
+  --fg: #e7ecf3;
+  --muted: #93a0b4;
+  --accent: #4f9cf9;
+  --accent2: #7c5cff;
+  --ok: #34d399;
+  --err: #f87171;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(1200px 600px at 70% -10%, #1a2333 0%, var(--bg) 60%);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC",
+    "Microsoft JhengHei", Roboto, sans-serif;
+  line-height: 1.5;
+  min-height: 100%;
+}
+
+body.dragging { outline: 3px dashed var(--accent); outline-offset: -12px; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(16px, 4vw, 48px);
+  flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { font-size: 2rem; }
+header h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.3px; }
+.tagline { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.header-actions { display: flex; gap: 10px; }
+
+main {
+  display: grid;
+  gap: 18px;
+  padding: 8px clamp(16px, 4vw, 48px) 32px;
+  max-width: 980px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card2), var(--card));
+  border: 1px solid #232b3a;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.desc { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
+
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.row.between { justify-content: space-between; }
+.controls { gap: 12px; }
+.presets { margin-top: 8px; }
+
+input[type="url"], input[type="text"] {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #2c3547;
+  background: #0e131b;
+  color: var(--fg);
+  font-size: 0.9rem;
+}
+input[type="url"]:focus, input[type="text"]:focus { outline: 2px solid var(--accent); }
+
+button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--accent), #2f7fe0);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.05s ease, filter 0.15s ease;
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.ghost { background: #232c3b; color: var(--fg); font-weight: 500; }
+
+.file-btn {
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #232c3b;
+  cursor: pointer;
+  font-size: 0.9rem;
+  user-select: none;
+}
+.file-btn:hover { filter: brightness(1.15); }
+
+label { font-size: 0.88rem; color: var(--muted); display: inline-flex; flex-direction: column; gap: 4px; }
+label.chk { flex-direction: row; align-items: center; gap: 6px; color: var(--fg); }
+label.vol { flex-direction: row; align-items: center; gap: 8px; }
+select {
+  background: #0e131b; color: var(--fg); border: 1px solid #2c3547;
+  border-radius: 8px; padding: 8px 10px; font-size: 0.88rem;
+}
+
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.vol input[type="range"] { width: 140px; }
+
+progress {
+  width: 100%;
+  height: 8px;
+  margin-top: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  appearance: none;
+}
+progress::-webkit-progress-bar { background: #0e131b; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+progress::-moz-progress-bar { background: var(--accent); }
+
+.loaded { font-size: 0.86rem; color: var(--ok); margin: 10px 0 0; word-break: break-all; }
+.drop-hint { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+
+.status {
+  margin: 4px 2px 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  min-height: 1.4em;
+}
+.status.err { color: var(--err); }
+
+.download {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--ok), #10b981);
+  color: #06231a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px clamp(16px, 4vw, 48px) 48px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+footer .muted { opacity: 0.8; }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pure in-browser MIDI player & converter (WAV/MP3). 純網頁 MIDI 播放器與轉換器。" />
+  <title>MIDI Studio Web</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">🎹</span>
+      <div>
+        <h1 data-i18n="brand">MIDI Studio Web</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="lang-toggle" class="ghost">EN</button>
+      <a class="ghost" href="https://github.com/yl01inve/midi-studio-web" target="_blank" rel="noopener" data-i18n="github">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ① SoundFont -->
+    <section class="card">
+      <h2 data-i18n="sf_title"></h2>
+      <p class="desc" data-i18n="sf_desc"></p>
+      <div class="row">
+        <input id="sf-url" type="url" data-i18n-ph="sf_placeholder" />
+        <button id="sf-load" data-i18n="sf_load"></button>
+      </div>
+      <div class="row presets">
+        <button id="sf-ms" class="ghost" data-i18n="sf_preset_ms"></button>
+        <button id="sf-gu" class="ghost" data-i18n="sf_preset_gu"></button>
+      </div>
+      <progress id="sf-progress" max="1000" value="0" style="display:none"></progress>
+      <p class="loaded">✔ <span id="sf-name">—</span></p>
+    </section>
+
+    <!-- ② MIDI -->
+    <section class="card">
+      <h2 data-i18n="midi_title"></h2>
+      <p class="desc" data-i18n="midi_desc"></p>
+      <div class="row">
+        <input id="midi-url" type="url" data-i18n-ph="midi_placeholder" />
+        <button id="midi-load" data-i18n="midi_load"></button>
+      </div>
+      <div class="row">
+        <label class="file-btn">
+          <span data-i18n="midi_upload"></span>
+          <input id="midi-file" type="file" accept=".mid,.midi,audio/midi" hidden />
+        </label>
+        <button id="midi-demo" class="ghost" data-i18n="midi_demo"></button>
+      </div>
+      <progress id="midi-progress" max="1000" value="0" style="display:none"></progress>
+      <p class="loaded">♪ <span id="midi-name">—</span></p>
+      <p class="drop-hint" data-i18n="drop_hint"></p>
+    </section>
+
+    <!-- ③ Player -->
+    <section class="card">
+      <h2 data-i18n="player_title"></h2>
+      <div class="row controls">
+        <button id="btn-play">▶ <span data-i18n="play"></span></button>
+        <button id="btn-pause">⏸ <span data-i18n="pause"></span></button>
+        <button id="btn-stop" class="ghost">⏹ <span data-i18n="stop"></span></button>
+        <label class="chk"><input type="checkbox" id="loop" /> <span data-i18n="loop"></span></label>
+      </div>
+      <div class="row">
+        <input id="seek" type="range" min="0" max="1000" value="0" />
+      </div>
+      <div class="row between">
+        <span id="time">0:00 / 0:00</span>
+        <label class="vol"><span data-i18n="volume"></span>
+          <input id="volume" type="range" min="0" max="100" value="80" />
+        </label>
+      </div>
+    </section>
+
+    <!-- ④ Convert -->
+    <section class="card">
+      <h2 data-i18n="conv_title"></h2>
+      <p class="desc" data-i18n="conv_desc"></p>
+      <div class="row controls">
+        <label><span data-i18n="fmt"></span>
+          <select id="fmt">
+            <option value="mp3">MP3</option>
+            <option value="wav">WAV</option>
+          </select>
+        </label>
+        <label><span data-i18n="bitrate"></span>
+          <select id="bitrate">
+            <option value="128">128</option>
+            <option value="192">192</option>
+            <option value="256">256</option>
+            <option value="320" selected>320</option>
+          </select>
+        </label>
+        <label><span data-i18n="samplerate"></span>
+          <select id="samplerate">
+            <option value="44100" selected>44100</option>
+            <option value="48000">48000</option>
+          </select>
+        </label>
+        <button id="btn-convert" data-i18n="convert"></button>
+      </div>
+      <progress id="conv-progress" max="1000" value="0" style="display:none"></progress>
+      <a id="download-link" class="download" style="display:none"></a>
+    </section>
+
+    <p id="status" class="status">Ready</p>
+  </main>
+
+  <footer>
+    <p data-i18n="footer_credit"></p>
+    <p class="muted" data-i18n="footer_note"></p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
